@@ -1,0 +1,6 @@
+<?php
+return [
+    'openapi-file' => __DIR__ . '/swagger-v2.json',
+    'namespace'    => 'Venne\\OpenAPI',
+    'directory'    => __DIR__ . '/src/openapi/src',
+];

@@ -1,0 +1,5 @@
+vendor/
+swagger-v2.json
+swagger-v2-raw.json
+src-local/
+.jane-local.php
