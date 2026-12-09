@@ -12,7 +12,8 @@ $classes = ['Api' => ['children' => [], 'methods' => []]];
 
 foreach (json_decode(file_get_contents($specFile), true)['paths'] as $operations) {
   foreach ($operations as $operation) {
-    $path = $operation['x-fern-sdk-group-name'] ?? throw new RuntimeException("{$operation['operationId']} has no x-fern-sdk-group-name");
+    $path = $operation['x-fern-sdk-group-name'] ?? null;
+    if ($path === null) continue;
 
     foreach ($path as $depth => $group) {
       $classes[$className(array_slice($path, 0, $depth + 1))] ??= ['children' => [], 'methods' => []];
