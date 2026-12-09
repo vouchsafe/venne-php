@@ -1,6 +1,6 @@
 # venne-php
 
-Official PHP SDK for the [Venne v2 API](https://docs.vouchsafe.id/api/v2) — real-time fraud intelligence.
+Official PHP SDK for the Venne API which provides real-time fraud intelligence.
 
 ## Install
 
@@ -139,27 +139,3 @@ php -dcurl.cainfo=$(mkcert -CAROOT)/rootCA.pem \
     your-script.php
 ```
 
-## Local generation against the internal spec
-
-```bash
-make generate-local SPEC=/path/to/openapi/internal/swagger-v2.json
-```
-
-This generates all v2 resources into `src-local/` (gitignored) without touching the committed `src/`. Then in your test script:
-
-```php
-$loader = require 'vendor/autoload.php';
-$loader->setPsr4('Venne\\OpenAPI\\', __DIR__ . '/src-local/openapi/src/');
-
-$venne = new \Venne\VenneApiClient([
-    'client_id'     => 'sandbox-id',
-    'client_secret' => 'sandbox-secret',
-    'base_url'      => 'https://localhost:3000/api/v2',
-]);
-```
-
-## Releases
-
-Releases follow prod deploys to [app.vouchsafe.id](https://app.vouchsafe.id). After each deploy, the main repo's `venne-sdk.yml` sends a `venne-api-deployed` dispatch to this repo carrying the new version from `fern-venne/fern/sdk-config.yml`. The `generate.yml` workflow then runs `make generate`, commits any changes, and tags the release. Packagist picks up the tag automatically via webhook.
-
-Bump `sdkVersion` in `fern-venne/fern/sdk-config.yml` to release both SDKs at once.
